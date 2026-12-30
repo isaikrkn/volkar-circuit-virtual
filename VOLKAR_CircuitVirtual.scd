@@ -1,8 +1,8 @@
 (
 s.waitForBoot({
-var win, green, dark, panel, white, patterns, trackNames, stepBtns, selectedTrack, currentStep, playing, bpm, seqTask, playBtn, bpmText, trackBtns, padDef, cleanup, refreshPlayhead;
+var win, green, dark, panel, white, patterns, trackNames, stepBtns, selectedTrack, currentStep, playing, bpm, seqTask, playBtn, bpmText, trackBtns, padDef, cleanup, refreshPlayhead, page, pageBtn;
 green = Color(1.0, 0.45, 0.05); dark = Color(0.07, 0.07, 0.07); panel = Color(0.16, 0.16, 0.16); white = Color(0.95, 0.95, 0.95);
-selectedTrack = 0; currentStep = 0; playing = false; bpm = 148;
+selectedTrack = 0; page = 0; currentStep = 0; playing = false; bpm = 148;
 trackNames = ["ASH KICK", "INDUSTRIAL SNARE", "HAT CLOSED", "HAT OPEN", "TRIBAL PERC", "SUB BASS"];
 patterns = [
 [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,1],
@@ -69,7 +69,8 @@ Slider(win, Rect(240, 92, 520, 24)).value_(0.62).knobColor_(green).background_(p
 bpm = sl.value.linlin(0, 1, 110, 175).round(1);
 bpmText.string = bpm.asString ++ " BPM";
 });
-StaticText(win, Rect(790, 88, 360, 30)).string_("INDUSTRIAL HARD TECHNO + CONGA").font_(Font("Helvetica-Bold", 15)).stringColor_(green).align_(\right);
+pageBtn = Button(win, Rect(790, 78, 170, 48)).states_([["PADS 1-8", white, panel], ["PADS 9-16", dark, green]]).font_(Font("Helvetica-Bold", 16)).action_({ |b| page = b.value; });
+StaticText(win, Rect(980, 88, 170, 30)).string_("INDUSTRIAL HARD TECHNO + CONGA").font_(Font("Helvetica-Bold", 15)).stringColor_(green).align_(\right);
 trackBtns = Array.newClear(6); stepBtns = Array.fill(6, { Array.newClear(16); });
 trackNames.do({ |name, t|
 trackBtns[t] = Button(win, Rect(28, 150 + (t * 72), 190, 54)).states_([[name, white, panel], [name, dark, green]]).font_(Font("Helvetica-Bold", 12)).action_({
@@ -98,7 +99,7 @@ MIDIClient.init; MIDIIn.connectAll;
 padDef = MIDIFunc.noteOn({ |vel, num|
 var step;
 if((num >= 36) && (num <= 43), {
-step = num - 36;
+step = (num - 36) + (page * 8);
 patterns[selectedTrack][step] = 1 - patterns[selectedTrack][step];
 { stepBtns[selectedTrack][step].value = patterns[selectedTrack][step]; }.defer;
 });

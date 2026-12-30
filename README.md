@@ -10,7 +10,7 @@ A virtual drum machine and 16-step sequencer built in SuperCollider by VOLKAR, d
 - Visible red playhead running across the pattern while playing
 - Numbered steps (1-16), clear orange selection
 - BPM slider (110-175), default 148 BPM
-- MiniLab pad support: pads toggle steps on the selected track
+- MiniLab pad support: 8 pads toggle steps on the selected track, with a PADS 1-8 / PADS 9-16 page switch to reach all 16 steps
 - Native Instruments-inspired interface: black, dark grey, orange accent
 
 ## How to run
